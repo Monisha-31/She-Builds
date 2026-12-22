@@ -1,0 +1,175 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #eef2f1;
+  --surface: #ffffff;
+  --ink: #14232b;
+  --muted: #55666e;
+  --line: #d3dcda;
+  --income: #0b7a55;
+  --income-bg: #e1f3ec;
+  --expense: #c43d35;
+  --expense-bg: #fbe6e4;
+  --accent: #244b5e;
+  --accent-ink: #ffffff;
+  --focus: #e08a00;
+  --radius: 10px;
+  --space: 1rem;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1a1f;
+  --surface: #17262d;
+  --ink: #e8f0ee;
+  --muted: #9bb0b6;
+  --line: #2b3f47;
+  --income: #4fd1a1;
+  --income-bg: #16352c;
+  --expense: #ff7b72;
+  --expense-bg: #3b1f1f;
+  --accent: #7fc3de;
+  --accent-ink: #0f1a1f;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 { font-size: 1.25rem; font-weight: 800; }
+h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: var(--space); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Header / footer ---------- */
+.site-header, .site-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space); padding: var(--space) 1.25rem;
+}
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-footer { margin-top: auto; color: var(--muted); font-size: 0.85rem; justify-content: center; text-align: center; }
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+
+/* ---------- Summary cards (mobile: stacked) ---------- */
+.summary { display: grid; gap: var(--space); margin-bottom: 1.25rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left-width: 6px;
+  border-radius: var(--radius);
+  padding: var(--space) 1.25rem;
+}
+.card-label { color: var(--muted); font-size: 0.9rem; }
+.card-value { font-size: 1.6rem; font-weight: 800; }
+.card-income { border-left-color: var(--income); }
+.card-income .card-value { color: var(--income); }
+.card-expense { border-left-color: var(--expense); }
+.card-expense .card-value { color: var(--expense); }
+.card-balance { background: var(--accent); border-color: var(--accent); }
+.card-balance .card-label, .card-balance .card-value { color: var(--accent-ink); }
+.card-balance .card-value { font-size: 2rem; }
+
+/* ---------- Layout (mobile: stacked) ---------- */
+.layout { display: grid; gap: 1.25rem; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+/* ---------- Form ---------- */
+.field { margin-bottom: var(--space); }
+.field-row { display: grid; gap: 0 var(--space); }
+
+label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+input, select {
+  width: 100%; font: inherit; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.6rem 0.75rem;
+}
+input:hover, select:hover { border-color: var(--accent); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--expense); }
+
+.error { color: var(--expense); font-size: 0.82rem; min-height: 1.1rem; margin-top: 0.25rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border-radius: 8px; padding: 0.6rem 1rem; border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn-primary { width: 100%; background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.12); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--accent); background: var(--bg); }
+
+/* ---------- List ---------- */
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space); }
+.list-head h2 { margin-bottom: 0; }
+
+.filters { display: flex; gap: 0.5rem; margin: var(--space) 0; flex-wrap: wrap; }
+.filter-btn {
+  font: inherit; font-size: 0.9rem; cursor: pointer; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.3rem 0.9rem;
+}
+.filter-btn:hover { border-color: var(--accent); }
+.filter-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.list { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+
+.item {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; align-items: center;
+  padding: 0.75rem 0.9rem; border-radius: 8px; border-left: 5px solid var(--line);
+}
+.item.income { background: var(--income-bg); border-left-color: var(--income); }
+.item.expense { background: var(--expense-bg); border-left-color: var(--expense); }
+
+.item-title { font-weight: 700; overflow-wrap: anywhere; }
+.item-meta { color: var(--muted); font-size: 0.82rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.item-amount { font-weight: 800; text-align: right; }
+.item.income .item-amount { color: var(--income); }
+.item.expense .item-amount { color: var(--expense); }
+
+.delete-btn {
+  grid-column: 2; font: inherit; font-size: 0.8rem; cursor: pointer;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.6rem;
+}
+.delete-btn:hover { color: var(--expense); border-color: var(--expense); }
+
+.empty { text-align: center; color: var(--muted); padding: 2rem 1rem; border: 1px dashed var(--line); border-radius: 8px; }
+
+/* ---------- Tablet (768px+) ---------- */
+@media (min-width: 768px) {
+  .summary { grid-template-columns: repeat(3, 1fr); }
+  .field-row { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 1.5rem; }
+}
+
+/* ---------- Desktop (1024px+) ---------- */
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: 360px 1fr; align-items: start; }
+  .panel:first-child { position: sticky; top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
