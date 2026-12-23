@@ -2,7 +2,7 @@
 
 A responsive online store built with React and the free [Fake Store API](https://fakestoreapi.com).
 
-**Live demo:** <add your Vercel / Netlify link here>
+**Live demo:** https://ecommerce-storefront-advanced.onrender.com
 
 ## Features
 **Core**
