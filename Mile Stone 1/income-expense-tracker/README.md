@@ -2,7 +2,7 @@
 
 A responsive, browser-based tracker to record income and expenses and see your balance update instantly.
 
-**Live demo:** <add your GitHub Pages / Netlify link here>
+**Live demo:** https://income-expense-tracker-yldw.onrender.com
 
 ## Features
 - Add a transaction (description, amount, type, category, date)
